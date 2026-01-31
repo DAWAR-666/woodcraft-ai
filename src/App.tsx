@@ -1,11 +1,9 @@
-import { useState } from 'react'
-
-
+import { FileUploadDemo } from "./components/FileUploadDemo"
 function App() {
 
   return (
     <>
-      
+      <FileUploadDemo/>
     </>
   )
 }
