@@ -1,16 +1,18 @@
 "use client";
-import React, { useState } from "react";
+import { useState } from "react";
 import { FileUpload } from "@/components/ui/file-upload";
-const fileToBase64 = (file) => {
-  return new Promise((resolve, reject) => {
+const fileToBase64 = (file:File) => {
+  return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result);
+    reader.onload = () => {
+        if(typeof(reader.result)==='string')
+        resolve(reader.result)};
     reader.onerror = (error) => reject(error);
   });
 };
 export function FileUploadDemo() {
-  const [files, setFiles] = useState<File[]>([]);
+  const [_files, setFiles] = useState<File[]>([]);
   const [base64Images, setBase64Images] = useState<string[]>([]);
 
   const handleFileUpload = async (uploadedFiles: File[]) => {
@@ -18,7 +20,7 @@ export function FileUploadDemo() {
 
     // Convert all uploaded files to Base64 strings
     const conversionPromises = uploadedFiles.map((file) => fileToBase64(file));
-    
+    console.log(uploadedFiles)
     try {
       const base64Strings = await Promise.all(conversionPromises);
       setBase64Images(base64Strings);
