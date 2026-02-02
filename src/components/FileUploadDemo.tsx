@@ -14,12 +14,9 @@ export function FileUploadDemo() {
 
     // Convert all uploaded files to Base64 strings
     const conversionPromises = uploadedFiles.map((file) => fileToBase64(file));
-    console.log(uploadedFiles)
     try {
       const base64Strings = await Promise.all(conversionPromises);
       setBase64Images(base64Strings);
-      
-      console.log("Converted Strings:", base64Strings);
       // Now you can send base64Strings to your API or Database
     } catch (error) {
       console.error("Error converting files:", error);
