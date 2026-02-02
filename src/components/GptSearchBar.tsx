@@ -1,8 +1,11 @@
 import client from "../utils/gemini";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
+    const [loading, setLoading] = useState(false);
     const searchText=useRef<HTMLInputElement| null >(null);
   const handleGptSearch = async () => {
+    setLoading(true);
+    console.log('clicked');
     const query = searchText.current?.value||"";
     const promt=`
 You are an expert Master Carpenter and Structural Engineer. 
@@ -48,13 +51,17 @@ REQUIRED JSON STRUCTURE:
             
         } catch (error) {
             console.error("Gemini SDK Error:", error);
+        } finally {
+            setLoading(false);
         }
         
     };
   return (
     <div>
-        <input ref={searchText} type="text" placeholder="what do u want?" />
-        <button onClick={handleGptSearch}>Generate</button>
+        <form >
+        <input ref={searchText} type="text" placeholder="what do u want?" required />
+        <button onClick={handleGptSearch} disabled={loading}>{loading ? "Generating..." : "Generate"}</button>
+        </form>
       </div>
   )
 }
