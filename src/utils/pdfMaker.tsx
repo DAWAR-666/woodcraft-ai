@@ -1,12 +1,13 @@
 import jsPDF from "jspdf";
-import "jspdf-autotable";
+
+import { autoTable } from 'jspdf-autotable'
 
 // Define the interface to match your Gemini JSON result
 interface WoodworkingProject {
   title: string;
-  lumber_list: { item: string; actual_dim: string; qty: number };
-  hardware: string;
-  assembly_steps: string;
+  lumber_list: { item: string; actual_dim: string; qty: number }[];
+  hardware: string[];
+  assembly_steps: string[];
 }
 
 export const downloadBlueprint = (data: WoodworkingProject) => {
@@ -36,9 +37,13 @@ export const downloadBlueprint = (data: WoodworkingProject) => {
 
   // 4. Generate Material Table (Using jspdf-autotable)
   // Convert your JSON array into a 2D array of strings
-  const tableRows = data.lumber_list.map((l) =>);
+  const tableRows = data.lumber_list.map((l) => [
+    l.item,
+    l.actual_dim,
+    l.qty
+  ]);
   
-  (doc as any).autoTable({
+  autoTable(doc,{
     startY: 65,
     head:[["Item", "Actual Dimensions", "Quantity"]],
     body: tableRows,
@@ -56,8 +61,8 @@ export const downloadBlueprint = (data: WoodworkingProject) => {
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
 
-  data.assembly_steps.forEach((step, index) => {
-    const stepText = `${index + 1}. ${step}`;
+  data.assembly_steps.forEach((step) => {
+    const stepText = `${step}`;
     // Split text automatically if it is wider than the page
     const lines = doc.splitTextToSize(stepText, 180);
     

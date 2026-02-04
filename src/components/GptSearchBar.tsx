@@ -1,6 +1,9 @@
 import client from "../utils/gemini";
 import { useRef, useState } from "react";
+import { downloadBlueprint } from "@/utils/pdfMaker";
 const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
+ 
+  const [projectData, setProjectData] = useState<any>(null);
     const [loading, setLoading] = useState(false);
     const searchText=useRef<HTMLInputElement| null >(null);
   const handleGptSearch = async () => {
@@ -47,6 +50,8 @@ REQUIRED JSON STRUCTURE:
             const result = await client.generateContent(search);
             const response = result.response;
             const text = response.text();
+            setProjectData(JSON.parse(text));
+            
             console.log("Gemini Response:", text);
             
         } catch (error) {
@@ -56,12 +61,20 @@ REQUIRED JSON STRUCTURE:
         }
         
     };
+     const handleDownload = () => {
+  if (projectData) {
+    downloadBlueprint(projectData);
+  }
+};
   return (
     <div>
         <form >
         <input ref={searchText} type="text" placeholder="what do u want?" required />
         <button onClick={handleGptSearch} disabled={loading}>{loading ? "Generating..." : "Generate"}</button>
         </form>
+        <button onClick={handleDownload} className="bg-orange-600 text-white p-4 mt-4">
+    Download Plan
+  </button>
       </div>
   )
 }
