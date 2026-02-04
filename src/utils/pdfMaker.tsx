@@ -8,6 +8,7 @@ interface WoodworkingProject {
   lumber_list: { item: string; actual_dim: string; qty: number }[];
   hardware: string[];
   assembly_steps: string[];
+  tools: string[];
 }
 
 export const downloadBlueprint = (data: WoodworkingProject) => {
@@ -54,15 +55,48 @@ export const downloadBlueprint = (data: WoodworkingProject) => {
 
   // 5. Assembly Steps (Handling multi-line text)
   let yPosition = (doc as any).lastAutoTable.finalY + 15;
+  let startY = (doc as any).lastAutoTable.finalY + 15;
+  let leftY = startY;
+  let rightY = startY;
+  const colWidth = 85; // Narrower width to fit side-by-side
+
+  // 5a. Hardware List (Left Column)
   doc.setFontSize(14);
-  doc.text("Assembly Instructions", 15, yPosition);
-  yPosition += 8;
+  doc.setFont("helvetica", "bold");
+  doc.text("Hardware List", 15, leftY);
+  leftY += 8;
 
   doc.setFontSize(10);
   doc.setFont("helvetica", "normal");
+  data.hardware.forEach((item) => {
+    const lines = doc.splitTextToSize(`- ${item}`, colWidth);
+    doc.text(lines, 15, leftY);
+    leftY += lines.length * 7;
+  });
 
-  data.assembly_steps.forEach((step) => {
-    const stepText = `${step}`;
+  // 5b. Tools List (Right Column)
+  doc.setFontSize(14);
+  doc.setFont("helvetica", "bold");
+  doc.text("Tools List", 110, rightY);
+  rightY += 8;
+
+  doc.setFontSize(10);
+  doc.setFont("helvetica", "normal");
+  data.tools.forEach((item) => {
+    const lines = doc.splitTextToSize(`- ${item}`, colWidth);
+    doc.text(lines, 110, rightY);
+    rightY += lines.length * 7;
+  }); // Extra space before assembly steps
+  yPosition = Math.max(leftY, rightY) + 10;
+  doc.setFontSize(14);
+  doc.setFont("helvetica", "bold");
+  doc.text("Assembly Instructions", 15, yPosition);
+  yPosition += 8;
+  doc.setFontSize(10);
+  doc.setFont("helvetica", "normal");
+
+  data.assembly_steps.forEach((step,index) => {
+    const stepText = `${index+1}. ${step}`;
     // Split text automatically if it is wider than the page
     const lines = doc.splitTextToSize(stepText, 180);
     
