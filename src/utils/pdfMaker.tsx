@@ -29,6 +29,8 @@ export const downloadBlueprint = (data: WoodworkingProject) => {
     pdf.setFontSize(12);
     pdf.text("OFFICIAL DIY BLUEPRINT", 15, 30);
     pdf.setTextColor(11, 11, 11);
+    pdf.setFontSize(10);
+    pdf.setFont("helvetica", "normal");
   };
   
   addHeader(doc);
