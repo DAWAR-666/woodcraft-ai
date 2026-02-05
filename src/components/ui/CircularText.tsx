@@ -1,30 +1,39 @@
-import { useEffect } from 'react';
-import { motion, useAnimation, useMotionValue } from 'motion/react';
+import React, { useEffect } from 'react';
+import { motion, useAnimation, useMotionValue, MotionValue, type Transition } from 'motion/react';
+interface CircularTextProps {
+  text: string;
+  spinDuration?: number;
+  onHover?: 'slowDown' | 'speedUp' | 'pause' | 'goBonkers';
+  className?: string;
+}
 
-import './CircularText.css';
-
-const getRotationTransition = (duration, from, loop = true) => ({
+const getRotationTransition = (duration: number, from: number, loop: boolean = true) => ({
   from,
   to: from + 360,
-  ease: 'linear',
+  ease: 'linear' as const,
   duration,
-  type: 'tween',
+  type: 'tween' as const,
   repeat: loop ? Infinity : 0
 });
 
-const getTransition = (duration, from) => ({
+const getTransition = (duration: number, from: number) => ({
   rotate: getRotationTransition(duration, from),
   scale: {
-    type: 'spring',
+    type: 'spring' as const,
     damping: 20,
     stiffness: 300
   }
 });
 
-const CircularText = ({ text, spinDuration = 20, onHover = 'speedUp', className = '' }) => {
+const CircularText: React.FC<CircularTextProps> = ({
+  text,
+  spinDuration = 20,
+  onHover = 'speedUp',
+  className = ''
+}) => {
   const letters = Array.from(text);
   const controls = useAnimation();
-  const rotation = useMotionValue(0);
+  const rotation: MotionValue<number> = useMotionValue(0);
 
   useEffect(() => {
     const start = rotation.get();
@@ -33,14 +42,14 @@ const CircularText = ({ text, spinDuration = 20, onHover = 'speedUp', className 
       scale: 1,
       transition: getTransition(spinDuration, start)
     });
-  }, [spinDuration, text, onHover, controls, rotation]);
+  }, [spinDuration, text, onHover, controls]);
 
   const handleHoverStart = () => {
     const start = rotation.get();
-    console.log('CircularText mounted with text:', text);
+
     if (!onHover) return;
 
-    let transitionConfig;
+    let transitionConfig: ReturnType<typeof getTransition> | Transition;
     let scaleVal = 1;
 
     switch (onHover) {
@@ -55,7 +64,6 @@ const CircularText = ({ text, spinDuration = 20, onHover = 'speedUp', className 
           rotate: { type: 'spring', damping: 20, stiffness: 300 },
           scale: { type: 'spring', damping: 20, stiffness: 300 }
         };
-        scaleVal = 1;
         break;
       case 'goBonkers':
         transitionConfig = getTransition(spinDuration / 20, start);
@@ -83,7 +91,7 @@ const CircularText = ({ text, spinDuration = 20, onHover = 'speedUp', className 
 
   return (
     <motion.div
-      className={`circular-text ${className}`}
+      className={`m-0 mx-auto rounded-full w-17.5 h-17.5 relative font-bold text-black dark:text-white text-center cursor-pointer origin-center ${className}`}
       style={{ rotate: rotation }}
       initial={{ rotate: 0 }}
       animate={controls}
@@ -98,7 +106,11 @@ const CircularText = ({ text, spinDuration = 20, onHover = 'speedUp', className 
         const transform = `rotateZ(${rotationDeg}deg) translate3d(${x}px, ${y}px, 0)`;
 
         return (
-          <span key={i} style={{ transform, WebkitTransform: transform }}>
+          <span
+            key={i}
+            className="absolute inline-block inset-0 text-xs transition-all duration-500 ease-[cubic-bezier(0,0,0,1)]"
+            style={{ transform, WebkitTransform: transform }}
+          >
             {letter}
           </span>
         );
