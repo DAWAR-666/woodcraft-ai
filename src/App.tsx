@@ -1,15 +1,14 @@
 
-import { FileUploadDemo } from "./components/FileUploadDemo"
+
 import Body from "./components/Body"
+import Header from "./components/Header"
 function App() {
   
   
   return (
     <>
-      <Body/>
-      <FileUploadDemo/>
-
-      
+      <Header/>
+      <Body/>      
     </>
   )
 }
