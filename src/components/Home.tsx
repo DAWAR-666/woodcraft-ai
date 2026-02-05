@@ -19,9 +19,11 @@ const Home = () => {
   }));
 
   return (
-    <div className="bg-amber-100 dark:bg-amber-900 min-h-screen w-full relative flex flex-col ">
+    <div className="bg-amber-100 dark:bg-amber-900 w-full ">
       
-      <div className="absolute w-full mt-50 pointer-events-none">
+      
+      <div className="flex flex-col items-center justify-center min-h-screen ">
+        <div className="absolute w-full">
         <LogoLoop
           logos={logos}
           speed={40}
@@ -32,7 +34,6 @@ const Home = () => {
           ariaLabel="Technology partners"
         />
       </div>
-      <div className="flex flex-col items-center justify-center mt-60">
         <BlurText
           text="WoodCraft.AI"
           delay={200}
@@ -48,7 +49,7 @@ const Home = () => {
           className="text-4xl justify-center  font-mono text-amber-800 dark:text-amber-200"
         />
         </div>
-        <div className="h-[100vh]"></div>
+        <div className="h-[100vh]">sdfghj</div>
     </div>
   );
 };
