@@ -1,5 +1,6 @@
 import BlurText from "./ui/BlurText";
 import LogoLoop from './ui/LogoLoop';
+import Header from "./Header";
 import { Axe, Bolt, Hammer, Paintbrush, PencilRuler, Pickaxe, Shovel } from "lucide-react";
 
 const Home = () => {
@@ -21,7 +22,7 @@ const Home = () => {
   return (
     <div className="bg-amber-100 dark:bg-amber-900 w-full ">
       
-      
+      <Header/>
       <div className="flex flex-col items-center justify-center min-h-screen ">
         <div className="absolute w-full">
         <LogoLoop

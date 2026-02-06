@@ -1,13 +1,22 @@
+import { createBrowserRouter,RouterProvider } from "react-router-dom"
 
-import Header from "./Header"
+import Create from "./Create"
 import Home from "./Home"
 
 const Body = () => {
+     const appRouter = createBrowserRouter([
+    {
+      path:'/',
+      element:<Home/>
+    },
+    {
+      path:'/create',
+      element:<Create />
+    }
+  ])
   return (
     <div>
-        <Header/>
-        <Home/>
-
+        <RouterProvider router={appRouter} />        
     </div>
   )
 }

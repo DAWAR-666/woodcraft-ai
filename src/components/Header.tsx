@@ -7,13 +7,12 @@ const Header = () => {
     const navigate = useNavigate();
   return (
     <div className="fixed  z-50 w-full flex justify-between p-4 backdrop-blur-md bg-linear-to-b from-[#e1ad6e]/80  dark:from-[#3f2804]/80 dark:via-[#3f2804]/50">
-        <div >
+        <div onClick={()=> navigate('/')} className="cursor-pointer">
             <CircularText
                 text="WOODCRAFT.AI."
                 onHover="slowDown"
                 spinDuration={20}
                 className="custom-class "
-                onClick={()=> navigate('/')}
             />      
         </div>
         <div className="flex items-center">
