@@ -24,9 +24,9 @@ export function FileUploadDemo() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto min-h-96 border border-dashed bg-white dark:bg-black border-neutral-200 dark:border-neutral-800 rounded-lg">
-      <FileUpload onChange={handleFileUpload} />
+    <div className="w-full max-w-4xl mx-auto rounded-lg">
       <GptSearchBar base64Images={base64Images} />
+      <FileUpload onChange={handleFileUpload} />
     </div>
   );
 }

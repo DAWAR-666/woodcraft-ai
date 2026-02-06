@@ -49,8 +49,15 @@ const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
   return (
     <div>
         <form >
-        <input ref={searchText} type="text" placeholder="what do u want?" required />
-        <button onClick={handleGptSearch} disabled={loading}>{loading ? "Generating..." : "Generate"}</button>
+        <input 
+            type={"text"} 
+            className=" text-2xl mt-5 w-10/12 p-2 font-mono border border-amber-800 dark:border-amber-100 rounded-md focus:border-5 focus:outline-none transition-all bg-amber-50 dark:bg-amber-500 text-amber-950 dark:text-amber-50"
+            placeholder="Describe your woodworking project idea..."
+            required    
+        />
+        <button onClick={handleGptSearch} disabled={loading} 
+          className="mt-5 p-2 text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md cursor-pointer bg-amber-50 dark:bg-amber-500 text-amber-950"
+        >{loading ? "Generating..." : "Craft"}</button>
         </form>
         <button onClick={handleDownload} className="bg-orange-600 text-white p-4 mt-4">
     Download Plan
