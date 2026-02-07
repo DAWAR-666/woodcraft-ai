@@ -3,7 +3,6 @@ import { useRef, useState } from "react";
 import { downloadBlueprint } from "../utils/pdfMaker";
 import { prompt } from "../utils/const";
 const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
- 
   const [projectData, setProjectData] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const searchText=useRef<HTMLInputElement| null >(null);
@@ -53,7 +52,7 @@ const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
             type={"text"} 
             className=" text-2xl mt-5 w-10/12 p-2 font-mono border border-amber-800 dark:border-amber-100 rounded-md focus:border-5 focus:outline-none transition-all bg-amber-50 dark:bg-amber-500 text-amber-950 dark:text-amber-50"
             placeholder="Describe your woodworking project idea..."
-            required    
+            ref={searchText}     
         />
         <button onClick={handleGptSearch} disabled={loading} 
           className="mt-5 p-2 text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md cursor-pointer bg-amber-50 dark:bg-amber-500 text-amber-950"
