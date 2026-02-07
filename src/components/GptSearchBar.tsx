@@ -27,7 +27,8 @@ const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onPr
             const result = await client.generateContent(search);
             const response = result.response;
             const text = response.text();
-            onProjectData(JSON.parse(text));
+            const cleanText = text.replace(/```json|```/g, "").trim();
+            onProjectData(JSON.parse(cleanText));
             
             console.log("Gemini Response:", text);
             

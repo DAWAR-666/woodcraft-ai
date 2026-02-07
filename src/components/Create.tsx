@@ -47,9 +47,11 @@ const Create = () => {
           </p>
           <FileUploadDemo onFilesUpload={handleFiles} />
         </div>
-        <button onClick={handleDownload} className="bg-orange-600 text-white p-4 mt-4">
-            Download Plan
-        </button>
+        {projectData && (
+  <button onClick={handleDownload} className="bg-orange-600 text-white p-4 mt-4 w-full rounded-lg font-bold">
+    Download Woodworking Plan
+  </button>
+)}
       </div>
     </div>
   );
