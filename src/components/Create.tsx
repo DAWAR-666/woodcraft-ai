@@ -30,21 +30,19 @@ const Create = () => {
       
       <div className=" flex flex-col items-center justify-center py-10">
         <h1 className="mt-30 flex text-5xl font-bold font-mono text-amber-950 dark:text-amber-50">
-          You think it <PencilRuler className="ml-2" size={50} />
+          You think it <PencilRuler className="ml-2 dark:text-amber-300" size={50} />
         </h1>
         <h1 className="flex text-5xl font-bold font-mono text-amber-950 dark:text-amber-50">
-          <Hammer className="mr-2" size={50} /> we help you build it
+          <Hammer className="mr-2 dark:text-amber-300" size={50} /> we help you build it
         </h1>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 space-y-8">
+      <div className="max-w-4xl mx-auto px-4 ">
         {/* The Search Bar now receives the images from this parent state */}
         <GptSearchBar base64Images={base64Images} onProjectData={handlePrjData} />
         
-        <div className="mt-10">
-          <p className="text-center font-mono mb-4 text-amber-800 dark:text-amber-200">
-            Optional: Upload a sketch or inspiration photo
-          </p>
+        <div >
+          
           <FileUploadDemo onFilesUpload={handleFiles} />
         </div>
         {projectData && (
