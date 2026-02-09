@@ -1,15 +1,16 @@
 import client from "../utils/gemini";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { prompt } from "../utils/const";
+import { MultiStepLoaderDemo } from "./multistepLoader";
 const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onProjectData:(data:any)=>void}) => {
   const [loading, setLoading] = useState(false);
-  const searchText=useRef<HTMLInputElement| null >(null);
+  const [query, setQuery] = useState("");
+  const isInputValid = query.trim().length >= 3 || base64Images.length > 0;
+  const isDisabled = loading || !isInputValid;
   const handleGptSearch = async () => {
     setLoading(true);
     console.log('clicked');
-    const query = searchText.current?.value||"";
-    
-        if (searchText.current) searchText.current.value = query;
+        
         try {
             // Change: Use generateContent instead of chat.completions.create
             let search;
@@ -33,8 +34,8 @@ const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onPr
             console.log("Gemini Response:", text);
             
         } catch (error) {
-            console.error("Gemini SDK Error:", error);
-        } finally {
+            console.error("Error during Gemini API call:", error);
+        }finally {
             setLoading(false);
         }
         
@@ -46,11 +47,13 @@ const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onPr
             type={"text"} 
             className=" text-2xl mt-5 w-10/12 p-2 font-mono border border-amber-800 dark:border-amber-100 rounded-md focus:border-5 focus:outline-none transition-all bg-amber-50 dark:bg-amber-500 text-amber-950 dark:text-amber-50"
             placeholder="Describe your idea OR just upload an image..."
-            ref={searchText}     
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}     
         />
-        <button onClick={handleGptSearch} disabled={loading} 
-          className="mt-5 p-2 text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md cursor-pointer bg-amber-50 dark:bg-amber-500 text-amber-950"
-        >{loading ? "Generating..." : "Craft"}</button> 
+        <button onClick={handleGptSearch} disabled={isDisabled} 
+          className="mt-5 p-2 text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md enabled:cursor-pointer disabled:bg-gray-300 dark:disabled:bg-gray-700 bg-amber-50 dark:bg-amber-500 text-amber-950"
+        >Craft</button>
+        <MultiStepLoaderDemo loading={loading} />
       </div>
   )
 }
