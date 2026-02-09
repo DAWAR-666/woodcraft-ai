@@ -2,19 +2,22 @@
 import { AnimatedThemeToggleButton } from "@/components/ui/animated-theme-toggle-button"
 import { HoverBorderGradient } from "./ui/hover-border-gradient";
 import CircularText from './ui/CircularText';
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 const Header = () => {
     const navigate = useNavigate();
+    const location=useLocation();
+    const isHomePage = location.pathname === '/';
   return (
     <div className="fixed  z-50 w-full flex justify-between p-4 backdrop-blur-md bg-linear-to-b from-[#e1ad6e]/80  dark:from-[#3f2804]/80 dark:via-[#3f2804]/50">
-        <div onClick={()=> navigate('/')} className="cursor-pointer">
+        <button onClick={()=> navigate('/')} disabled={isHomePage} className="cursor-pointer">
             <CircularText
+                
                 text="WOODCRAFT.AI."
                 onHover="slowDown"
                 spinDuration={20}
                 className="custom-class "
             />      
-        </div>
+        </button>
         <div className="flex items-center">
             <HoverBorderGradient
                 containerClassName="rounded-full"
