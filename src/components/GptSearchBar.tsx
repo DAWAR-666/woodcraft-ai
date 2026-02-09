@@ -35,8 +35,6 @@ const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onPr
             
         } catch (error) {
             console.error("Error during Gemini API call:", error);
-        }finally {
-            setLoading(false);
         }
         
     };
@@ -53,7 +51,7 @@ const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onPr
         <button onClick={handleGptSearch} disabled={isDisabled} 
           className="mt-5 p-2 text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md enabled:cursor-pointer disabled:bg-gray-300 dark:disabled:bg-gray-700 bg-amber-50 dark:bg-amber-500 text-amber-950"
         >Craft</button>
-        <MultiStepLoaderDemo loading={loading} />
+        <MultiStepLoaderDemo loading={loading} onChange={()=>{setLoading(false)}} />
       </div>
   )
 }

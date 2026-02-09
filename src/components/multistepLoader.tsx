@@ -31,7 +31,12 @@ const loadingStates = [
   }
 ];
 
-export const MultiStepLoaderDemo = ({loading}:{loading:boolean}) => {
+export const MultiStepLoaderDemo = ({loading, onChange}:{loading:boolean, onChange:()=>void}) => {
+    if(loading){
+        setTimeout(() => {
+            onChange();
+        }, 19000);
+  }
   return (
     <div >
       <Loader loadingStates={loadingStates} loading={loading} duration={2000} loop={false}  />
