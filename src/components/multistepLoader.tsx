@@ -1,6 +1,6 @@
 "use client";
 import { MultiStepLoader as Loader } from "./ui/multi-step-loader";
-
+import { useNavigate } from "react-router-dom";
 const loadingStates = [
   {
     text: "Crafting your woodworking plan",
@@ -32,9 +32,11 @@ const loadingStates = [
 ];
 
 export const MultiStepLoaderDemo = ({loading, onChange}:{loading:boolean, onChange:()=>void}) => {
-    if(loading){
+  const navigate = useNavigate();  
+  if(loading){
         setTimeout(() => {
             onChange();
+            navigate("/plan");
         }, 19000);
   }
   return (

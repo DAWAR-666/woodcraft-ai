@@ -2,6 +2,7 @@ import { createBrowserRouter,RouterProvider } from "react-router-dom"
 
 import Create from "./Create"
 import Home from "./Home"
+import PlanGrid from "./PlanGrid"
 
 const Body = () => {
      const appRouter = createBrowserRouter([
@@ -12,6 +13,10 @@ const Body = () => {
     {
       path:'/create',
       element:<Create />
+    },
+    {
+      path:'/plan',
+      element:<PlanGrid />
     }
   ])
   return (
