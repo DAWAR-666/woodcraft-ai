@@ -1,4 +1,4 @@
-import { Clock,Flame,Download, Axe, Bolt, Drill, ListCheck, } from 'lucide-react';
+import { Clock,Flame,Download, Axe, Bolt, Drill, ListCheck, Siren, } from 'lucide-react';
 import { useData } from '@/utils/useData';
 import { downloadBlueprint } from '@/utils/pdfMaker';
 
@@ -53,6 +53,7 @@ const PlanGrid = () => {
               </div>
               <div className={`col-span-6 row-span-3  m-2 flex flex-col ${border}`}>
                   <h2 className={`p-2 text-xl font-bold text-amber-950 dark:text-amber-50 flex mx-auto `}>Tools <Drill size={30}/></h2>
+                  <span className='flex justify-between items-center mx-auto font-bold bg-red-700 dark:bg-red-400 p-1 rounded-lg text-amber-200 dark:text-amber-900'><Siren/>HANDLE WITH CARE<Siren/></span>
                   <div className={`p-2  font-bold text-amber-950 dark:text-amber-50 flex flex-col ml-2 overflow-y-auto`}>
                     {prjData?.tools.map((item, index) => (<div key={index} className="flex justify-between border border-amber-800 dark:border-amber-100 rounded-md p-1 mb-1">
                       <span className="">{item}</span>
