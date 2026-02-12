@@ -30,7 +30,7 @@ export const useData = create<DataState>()(
     }),
     {
       name: "woodworking-project-storage", 
-      storage: createJSONStorage(() => localStorage), 
+      storage: createJSONStorage(() => sessionStorage), 
     }
   )
 );
