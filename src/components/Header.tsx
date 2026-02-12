@@ -15,7 +15,7 @@ const Header = () => {
                 text="WOODCRAFT.AI."
                 onHover="slowDown"
                 spinDuration={20}
-                className="custom-class "
+                className="custom-class text-xs"
             />      
         </button>
         <div className="flex items-center">
