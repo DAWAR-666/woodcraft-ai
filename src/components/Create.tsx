@@ -4,25 +4,17 @@ import GptSearchBar from './GptSearchBar';
 import Header from './Header';
 import { Hammer, PencilRuler } from 'lucide-react';
 import { fileToBase64 } from "@/utils/ImgTo64";
-import { downloadBlueprint } from "@/utils/pdfMaker";
 
 const Create = () => {
   const [base64Images, setBase64Images] = useState<string[]>([]);
-  const [projectData, setProjectData] = useState<any>(null);
-  const handlePrjData = (data: any) => {
-    setProjectData(data);
-  }
+  
 
   const handleFiles = async (files: File[]) => {
     const conversionPromises = files.map((file) => fileToBase64(file));
     const base64Strings = await Promise.all(conversionPromises);
     setBase64Images(base64Strings);
   };
-   const handleDownload = () => {
-  if (projectData) {
-    downloadBlueprint(projectData);
-  }
-};
+  
 
   return (
     <div className=" bg-amber-100 dark:bg-amber-900 min-h-screen w-full ">
@@ -39,17 +31,13 @@ const Create = () => {
 
       <div className="max-w-4xl mx-auto px-4 ">
         {/* The Search Bar now receives the images from this parent state */}
-        <GptSearchBar base64Images={base64Images} onProjectData={handlePrjData} />
+        <GptSearchBar base64Images={base64Images}  />
         
         <div >
           
           <FileUploadDemo onFilesUpload={handleFiles} />
         </div>
-        {projectData && (
-  <button onClick={handleDownload} className="bg-orange-600 text-white p-4 mt-4 w-full rounded-lg font-bold">
-    Download Woodworking Plan
-  </button>
-)}
+        
       </div>
     </div>
   );

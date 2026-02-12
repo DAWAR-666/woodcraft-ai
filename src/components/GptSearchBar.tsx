@@ -3,7 +3,9 @@ import { useState } from "react";
 import { prompt } from "../utils/const";
 import { MultiStepLoaderDemo } from "./Loader";
 import { useNavigate } from "react-router-dom";
-const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onProjectData:(data:any)=>void}) => {
+import { useData } from "@/utils/useData";
+const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
+  const setProjectData= useData((s) => s.setProjectData);
   const [loading, setLoading] = useState(false);
   const [query, setQuery] = useState("");
   const isInputValid = query.trim().length >= 3 || base64Images.length > 0;
@@ -31,9 +33,7 @@ const GptSearchBar = ({base64Images,onProjectData}: {base64Images: string[],onPr
             const response = result.response;
             const text = response.text();
             const cleanText = text.replace(/```json|```/g, "").trim();
-            onProjectData(JSON.parse(cleanText));
-            
-            console.log("Gemini Response:", text);
+            setProjectData(JSON.parse(cleanText));
             
         } catch (error) {
             console.error("Error during Gemini API call:", error);
