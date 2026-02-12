@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import CircularText from "./ui/CircularText";
 
 
-export const MultiStepLoaderDemo = ({loading}:{loading:boolean}) => {
+export const CircularLoader = ({loading}:{loading:boolean}) => {
 
   
   return (

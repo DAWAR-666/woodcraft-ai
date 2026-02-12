@@ -4,10 +4,12 @@ import GptSearchBar from './GptSearchBar';
 import Header from './Header';
 import { Hammer, PencilRuler } from 'lucide-react';
 import { fileToBase64 } from "@/utils/ImgTo64";
+import PlanGrid from "./PlanGrid";
+import { useData } from "@/utils/useData";
 
 const Create = () => {
   const [base64Images, setBase64Images] = useState<string[]>([]);
-  
+  const prjData= useData((s) => s.projectData);
 
   const handleFiles = async (files: File[]) => {
     const conversionPromises = files.map((file) => fileToBase64(file));
@@ -20,7 +22,7 @@ const Create = () => {
     <div className=" bg-amber-100 dark:bg-amber-900 min-h-screen w-full ">
       <Header />
       
-      <div className=" flex flex-col items-center justify-center py-10">
+      {prjData===null && <><div className=" flex flex-col items-center justify-center py-10">
         <h1 className="mt-30 flex text-5xl font-bold font-mono text-amber-950 dark:text-amber-50">
           You think it <PencilRuler className="ml-2 dark:text-amber-300" size={50} />
         </h1>
@@ -38,7 +40,8 @@ const Create = () => {
           <FileUploadDemo onFilesUpload={handleFiles} />
         </div>
         
-      </div>
+      </div></>}
+      {prjData!==null && <PlanGrid/>}
     </div>
   );
 };

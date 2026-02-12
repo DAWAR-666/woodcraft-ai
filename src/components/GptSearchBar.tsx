@@ -1,8 +1,7 @@
 import client from "../utils/gemini";
 import { useState } from "react";
 import { prompt } from "../utils/const";
-import { MultiStepLoaderDemo } from "./Loader";
-import { useNavigate } from "react-router-dom";
+import { CircularLoader } from "./Loader";
 import { useData } from "@/utils/useData";
 const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
   const setProjectData= useData((s) => s.setProjectData);
@@ -10,7 +9,6 @@ const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
   const [query, setQuery] = useState("");
   const isInputValid = query.trim().length >= 3 || base64Images.length > 0;
   const isDisabled = loading || !isInputValid;
-  const navigate = useNavigate();
   const handleGptSearch = async () => {
     setLoading(true);
     console.log('clicked');
@@ -39,7 +37,7 @@ const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
             console.error("Error during Gemini API call:", error);
         }finally {
             setLoading(false);
-            navigate('/plan')
+            
         }
         
     };
@@ -56,7 +54,7 @@ const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
         <button onClick={handleGptSearch} disabled={isDisabled} 
           className="mt-5 p-2 text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md enabled:cursor-pointer disabled:bg-gray-300 dark:disabled:bg-gray-700 bg-amber-50 dark:bg-amber-500 text-amber-950"
         >Craft</button>
-        <MultiStepLoaderDemo loading={loading} />
+        <CircularLoader loading={loading} />
       </div>
   )
 }
