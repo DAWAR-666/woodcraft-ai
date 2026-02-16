@@ -40,14 +40,14 @@ const Home = () => {
           delay={200}
           animateBy="letters"
           direction="top"
-          className="text-9xl font-bold justify-center mb-4 font-mono text-amber-950 dark:text-amber-50"
+          className="text-4xl sm:text-6xl md:text-9xl font-bold justify-center mb-4 font-mono text-amber-950 dark:text-amber-50"
         />
         <BlurText
           text="Unleash Your Creativity with AI-Powered Woodworking Designs"
           delay={200}
           animateBy="words"
           direction="top"
-          className="text-4xl justify-center  font-mono text-amber-800 dark:text-amber-200"
+          className="text-lg sm:text-2xl md:text-4xl justify-center  font-mono text-amber-800 dark:text-amber-200"
         />
         </div>
         <div className="h-[100vh]">sdfghj</div>
