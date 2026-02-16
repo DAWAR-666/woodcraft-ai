@@ -43,16 +43,15 @@ const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
     };
     
   return (
-    <div>
-        <input 
-            type={"text"} 
-            className=" text-2xl mt-5 w-10/12 p-2 font-mono border border-amber-800 dark:border-amber-100 rounded-md focus:border-5 focus:outline-none transition-all bg-amber-50 dark:bg-amber-500 text-amber-950 dark:text-amber-50"
+    <div className="flex mx-auto">
+        <textarea  
+            className="text-md md:text-2xl mt-5 w-10/12 p-2 font-mono border border-amber-800 dark:border-amber-100 rounded-md focus:border-5 focus:outline-none transition-all bg-amber-50 dark:bg-amber-500 text-amber-950 dark:text-amber-50"
             placeholder="Describe your idea OR just upload an image..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}     
         />
         <button onClick={handleGptSearch} disabled={isDisabled} 
-          className="mt-5 p-2 text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md enabled:cursor-pointer disabled:bg-gray-300 dark:disabled:bg-gray-700 bg-amber-50 dark:bg-amber-500 text-amber-950"
+          className="mt-5 p-2 text-md md:text-2xl font-mono border w-2/12 border-amber-800 dark:border-amber-100 rounded-md enabled:cursor-pointer disabled:bg-gray-300 dark:disabled:bg-gray-700 bg-amber-50 dark:bg-amber-500 text-amber-950"
         >Craft</button>
         <CircularLoader loading={loading} />
       </div>
