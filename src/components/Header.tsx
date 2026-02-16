@@ -10,7 +10,7 @@ const Header = () => {
     const isHomePage = location.pathname === '/';
     const remPrjData= useData((s) => s.removeData);
   return (
-    <div className="fixed  z-50 w-full flex justify-between p-4 backdrop-blur-md bg-linear-to-b from-[#e1ad6e]/80  dark:from-[#3f2804]/80 dark:via-[#3f2804]/50">
+    <div className="fixed  z-50 w-full flex justify-between md:p-4 md:backdrop-blur-md backdrop-blur-sm bg-linear-to-b from-[#e1ad6e]/80  dark:from-[#3f2804]/80 dark:via-[#3f2804]/50">
         <button onClick={()=> {navigate('/'); remPrjData();}} disabled={isHomePage} className="cursor-pointer">
             <CircularText
                 
@@ -24,7 +24,7 @@ const Header = () => {
             <HoverBorderGradient
                 containerClassName="rounded-full"
                 as="button"
-                className="dark:bg-[#3f2804] font-bold  bg-[#e1ad6e] cursor-pointer text-amber-950 dark:text-amber-200 flex items-center space-x-2 "
+                className="dark:bg-[#3f2804] font-bold  bg-[#e1ad6e] cursor-pointer text-amber-950 dark:text-amber-200 flex items-center text-sm md:text-md md:space-x-2 "
                 onClick={()=> {navigate('/create'); remPrjData();}}
             >
         
