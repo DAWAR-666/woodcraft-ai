@@ -1,6 +1,7 @@
 import BlurText from "./ui/BlurText";
 import LogoLoop from './ui/LogoLoop';
 import Header from "./Header";
+import Info from "./Info";
 import { Axe, Bolt, Hammer, Paintbrush, PencilRuler, Pickaxe, Shovel } from "lucide-react";
 
 const Home = () => {
@@ -50,7 +51,7 @@ const Home = () => {
           className="text-lg sm:text-2xl md:text-4xl justify-center  font-mono text-amber-800 dark:text-amber-200"
         />
         </div>
-        <div className="h-[100vh]">sdfghj</div>
+        <div className=" w-8/10 mx-auto"><Info/></div>
     </div>
   );
 };

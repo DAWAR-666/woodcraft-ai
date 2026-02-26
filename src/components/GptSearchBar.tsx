@@ -11,7 +11,6 @@ const GptSearchBar = ({base64Images}: {base64Images: string[]}) => {
   const isDisabled = loading || !isInputValid;
   const handleGptSearch = async () => {
     setLoading(true);
-    console.log('clicked');
         
         try {
             // Change: Use generateContent instead of chat.completions.create

@@ -11,7 +11,7 @@ const Header = () => {
     const remPrjData= useData((s) => s.removeData);
   return (
     <div className="fixed  z-50 w-full flex justify-between md:p-4 md:backdrop-blur-md backdrop-blur-sm bg-linear-to-b from-[#e1ad6e]/80  dark:from-[#3f2804]/80 dark:via-[#3f2804]/50">
-        <button onClick={()=> {navigate('/'); remPrjData();}} disabled={isHomePage} className="cursor-pointer">
+        <button onClick={()=> {navigate('/'); remPrjData();}} disabled={isHomePage} className="cursor-pointer p-1 md:p-0">
             <CircularText
                 
                 text="WOODCRAFT.AI."
