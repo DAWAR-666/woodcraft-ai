@@ -23,13 +23,11 @@ const Info = () => {
           className="border-5 border-t-0 border-gray-700 rounded-b-md "
         ></video>
       </div>
-      <h1 className="text-2xl md:text-4xl font-bold font-mono m-20 mt-30 text-center">
+      <h1 className="w-full text-2xl md:text-4xl font-bold font-mono my-20 mt-30 text-center">
           Your 4-Step Path to Better Woodworking
       </h1>
-      <div className="flex flex-col md:flex-row  space-x-2">
-        
-
-        <section className="relative w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
+      <div className="flex flex-col md:flex-row  md:space-x-2 space-y-2">
+        <section className="relative md:w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
           <div className="absolute -bottom-4 -right-4 text-orange-500/10 pointer-events-none">
             <Pencil size={120} strokeWidth={1} />
           </div>
@@ -63,7 +61,7 @@ const Info = () => {
           </div>
         </section>
 
-        <section className="relative w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
+        <section className="relative md:w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
           <div className="absolute -bottom-4 -right-4 text-orange-500/10 pointer-events-none">
           <Cpu size={120} strokeWidth={1} />
           </div>
@@ -98,7 +96,7 @@ const Info = () => {
           </div>
         </section>
 
-       <section className="relative w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
+       <section className="relative md:w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
           <div className="absolute -bottom-4 -right-4 text-orange-500/10 pointer-events-none">
             <Hammer size={120} strokeWidth={1} />
           </div>
@@ -132,7 +130,7 @@ const Info = () => {
             </ul>
           </div>
         </section>
-        <section className="relative w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
+        <section className="relative md:w-1/4 p-6 overflow-hidden rounded-xl bg-stone-900/10 dark:bg-amber-200/10 border border-orange-500/20">
           <div className="absolute -bottom-4 -right-4 text-orange-500/10 pointer-events-none">
             <FileDown size={120} strokeWidth={1} />
           </div>
