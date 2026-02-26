@@ -3,6 +3,7 @@ import LogoLoop from './ui/LogoLoop';
 import Header from "./Header";
 import Info from "./Info";
 import { Axe, Bolt, Hammer, Paintbrush, PencilRuler, Pickaxe, Shovel } from "lucide-react";
+import Footer from "./footer";
 
 const Home = () => {
   const icons = [
@@ -52,6 +53,7 @@ const Home = () => {
         />
         </div>
         <div className=" w-8/10 mx-auto"><Info/></div>
+        <div className="w-full mt-20 h-[20vh]"><Footer/> </div>
     </div>
   );
 };
