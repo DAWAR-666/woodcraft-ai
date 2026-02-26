@@ -13,7 +13,7 @@ const PlanGrid = () => {
           {prjData && (
             <button 
               onClick={() => downloadBlueprint(prjData)} 
-              className="p-2 w-full md:w-1/2 relative cursor-pointer justify-center bg-amber-500 text-white dark:bg-amber-700 dark:text-amber-50 rounded-md flex items-center my-2"
+              className="p-2 w-full md:w-1/2 relative cursor-pointer justify-center bg-amber-500 text-amber-950 dark:bg-amber-700 dark:text-amber-50 rounded-md flex items-center my-2"
             >
               <div className=" absolute inset-0 pointer-events-none scale-60 animate-[ping_2s_linear_infinite] ring-3 ring-amber-700 dark:ring-amber-300 rounded-md opacity-50 z-0"></div>
               
@@ -80,7 +80,7 @@ const PlanGrid = () => {
                     ))}
                   </div>
               </div>
-              <div className={`col-span-12 row-span-5  m-2 flex flex-col ${border}`}>
+              <div className={`col-span-12 md:row-span-5  m-2 flex flex-col ${border}`}>
                   <h2 className={`p-2 text-xl md:text-2xl font-bold text-amber-950 dark:text-amber-50 flex mx-auto `}>Assembly Steps <ListCheck size={30}/></h2>
                   <div className={`p-2 text-sm md:text-lg font-bold text-amber-950 dark:text-amber-50 flex flex-col ml-2 overflow-y-auto`}>
                     {prjData?.assembly_steps.map((item, index) => (<div key={index} className="flex justify-start border border-amber-800 dark:border-amber-100 rounded-md p-1 mb-3">
