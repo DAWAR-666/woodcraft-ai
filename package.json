@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "@tabler/icons-react": "^3.36.1",
+    "@tabler/icons-react": "^3.37.1",
     "@tailwindcss/vite": "^4.1.18",
     "@untitledui/file-icons": "^0.0.9",
     "@untitledui/icons": "^0.0.20",
@@ -22,7 +22,7 @@
     "jspdf": "^4.1.0",
     "jspdf-autotable": "^5.0.7",
     "lucide-react": "^0.563.0",
-    "motion": "^12.34.0",
+    "motion": "^12.34.3",
     "react": "^19.2.0",
     "react-aria": "^3.46.0",
     "react-aria-components": "^1.15.1",

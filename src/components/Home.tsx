@@ -53,7 +53,7 @@ const Home = () => {
         />
         </div>
         <div className=" w-8/10 mx-auto"><Info/></div>
-        <div className="w-full mt-20 h-[20vh]"><Footer/> </div>
+        <div className="w-full mt-20"><Footer/> </div>
     </div>
   );
 };
